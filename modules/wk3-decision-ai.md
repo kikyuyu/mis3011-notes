@@ -71,6 +71,8 @@
 
 - Z > 0 → P(y=1) > 0.5；Z < 0 → P(y=1) < 0.5；Z = 0 → P = 0.5
 - Z 越大 → 概率越接近 1；Z 越小 → 越接近 0；**输出永远在 0 和 1 之间**。
+- ★★★ 公式必记：**sigmoid(z) = 1 / (1 + exp(−z))**——a linear score z becomes a probability through sigmoid。**At z = 0, the probability is 0.5**。
+- ★★★ **系数解读**：for a positive coefficient, increasing that input raises the score（其他输入不变时）；负系数则相反。考试可能给 "Logit = −1.006 + 0.754×Age − 1.087×IsActiveMember" 让你解读方向。
 
 Churn 案例模型：`Logit = −1.006 + 0.754 × Age − 1.087 × IsActiveMember`（Age 已标准化，1 单位 ≈ 10.5 岁）。解读：Age 系数为正 → 越老 churn 风险**越高**；IsActiveMember 系数为负 → 活跃客户 churn 风险**更低**。系数符号 = 影响方向，考试解释题常考。
 
