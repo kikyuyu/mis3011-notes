@@ -1,7 +1,7 @@
-# WK1 · 课程导览 Course Overview
+# WK1 · AI 导论：课程理念 + Modern AI 基础概念
 
-> 对应课件：`MIS3011_26WK1_Course Overview.pdf`（40 页）
-> 本讲主要是课程信息，概念考点不多，但"课程理念"类的表述可能出现在判断题里，注意理解，不要死记。
+> 对应课件：`MIS3011_26WK1_Course Overview.pdf`（40 页）+ Review Guide 所列 `MIS3011_26WK1_Intro to Modern AI Technologies.pdf`
+> 本讲前半是课程信息（"课程理念"类表述常出现在判断题），后半是 AI 基础概念（四种学习方式、模型类型等 ★★★ 密集）。
 
 ## 1. 课程定位：这门课到底教什么
 
@@ -98,6 +98,47 @@
 
 ---
 
+## 7. AI、ML 与规则（★★★）
+
+- **AI（Artificial intelligence）**：systems that can **perceive, predict, generate, decide or act toward a goal**。人脸识别=perceive、欺诈检测=predict、文本生成=generate——不同能力对应不同系统。
+- **ML（Machine learning）**：a model **learns a mapping from examples**（从例子中学映射）。传统软件是 programmer writes the rules。
+- **何时用规则、何时用学习**（判断题素材）：**rules are clear and manageable → 用规则**；patterns too complex to specify by hand（如区分猫狗）→ **用学习**。
+
+## 8. ★★★ 模型学什么的三个环节 + 四种学习方式
+
+三个环节：① **Training**（fit a model to examples by updating its parameters）② **Evaluation**（check how well the trained model performs）③ **Inference**（apply the learned parameters to a new input——如"用户看完一部电影后推荐三部剧"就是 inference）。
+
+**四种学习方式**（全部 ★★★，选择/判断必考）：
+
+| 方式 | 定义 | 例子 |
+|---|---|---|
+| **Supervised learning** | learn from inputs **paired with target labels**（输入+目标标签成对） | 交易标注了 fraudulent / legitimate |
+| **Unsupervised learning** | find **structure in unlabeled data**（无标签找结构） | customer segments 客户分群 |
+| **Self-supervised learning** | **derive the target from the data itself**（目标来自数据自身） | 一段话的 **next token** 充当训练目标（LLM pre-training 用的就是它） |
+| **Reinforcement learning** | use **rewards or feedback** to learn which actions to take | 用奖励反馈学动作 |
+
+<div class="mem-card">
+<p>记忆钩：supervised=<b>有人标答案</b>；unsupervised=<b>没人标，自己找群</b>；self-supervised=<b>答案藏在数据里</b>（next token）；reinforcement=<b>做得好有奖励</b>。陷阱：pre-training 常被误判为 supervised——它是 self-supervised！</p>
+</div>
+
+## 9. ★★★ Capability、Modality 与模型类型
+
+- **Capability**（能力）：先识别用户需要的输出——predict a price（回归）、extract invoice fields（抽取）、rank search results（排序）、generate a reply（生成）、act through a tool（行动）。
+- **Modality**（模态）：the kind of information involved——text / images / audio。同一张图可以 classify、search 或 generate。
+- **★★★ Task-specific vs foundation models**：task-specific model serves a particular task；**foundation model is pre-trained on broad data and can be adapted through prompts, retrieval or fine-tuning**。
+
+## 10. ★★★ 从模型到 AI 系统
+
+AI system = connect the model to **a user need, data, an interface, tools and the action that follows its output**。评估维度：task quality、cost、latency、reliability、risk——**model accuracy is only one of these considerations**。
+
+**Writing assistant 案例**（可能换场景重考）：rules check the format（规则查格式）→ a classifier scores the draft（分类器打分）→ a generator revises it（生成器改写）→ **a person accepts or rejects**（人最终拍板）。**人在回路（human-in-the-loop）是本课反复强调的系统组件**。
+
+<div class="exam-card">
+<p>复习指南 WK1 标注 ★★★：supervised / unsupervised / self-supervised / reinforcement 四种学习方式、task-specific vs foundation model、system components。注意 Review Guide 所列 WK1 课件文件名与实际课程 overview 不同，概念以 Review Guide 摘要为准。</p>
+</div>
+
+---
+
 ## 📝 本讲自测
 
 1. 【判断】本课程的重点是让学生掌握当前最新 AI 算法的实现细节，因为算法知识不会过时。（答案：错。课件明确指出 models and algorithms become outdated quickly，重点是 framework。）
@@ -105,3 +146,7 @@
 3. 【选择】"Coding is no longer the bottleneck" 意味着现在的瓶颈是：A) 写代码速度 B) 明确要造什么并验证它有用 C) 算法选择 D) 数据获取。（答案：B）
 4. 【解释】用一句话说明 "Use AI to increase, not decrease your cognitive load" 的含义。（参考：用 AI 逼自己思考得更深，而不是替自己思考。）
 5. 【判断】一个只有 prompt + 聊天界面的应用算课程要求的合格 AI 系统。（答案：错。）
+6. 【选择】LLM 的 pre-training 属于哪种学习方式？A) Supervised B) Unsupervised C) Self-supervised D) Reinforcement。（答案：C——next token 由文本自身提供，无需人工标注。）
+7. 【判断】Self-supervised learning 需要人工为每条数据标注目标标签。（答案：错——目标从数据自身导出。）
+8. 【选择】"客户未打标签的购买记录自动分出几类人群"是：A) Supervised B) Unsupervised C) Reinforcement D) Inference。（答案：B）
+9. 【简答】一句话区分 task-specific model 与 foundation model。（参考：前者服务特定任务；后者在广泛数据上预训练，可通过 prompts、retrieval 或 fine-tuning 适配到具体任务。）
