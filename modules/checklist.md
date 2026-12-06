@@ -143,8 +143,38 @@
 - [ ] 两种 failure mode 定位；四指标（context recall/precision, faithfulness, answer relevancy）
 - [ ] Database 适用（lists/counts/filters）；SQL 工作流；四方式对比总表
 
-## Lab & 作业
+## WK10 · AI Workflow Design
 
-- [ ] Lab1/2 三条协作经验（禁止条款/事实人给/trade-off；约束一次给全/速度与自主性负相关/边界清晰才全委托）
-- [ ] Lab3 churn 数据与特征工程动因；Lab6 Dify；Lab7 五大局限实证；Lab9 三处改进
-- [ ] AS1 全链路与"为何选 LR"；小组项目四角色与交付
+- [ ] 为什么 one long prompt 不可靠（non-deterministic、not always followed）；workflow 定义
+- [ ] **四种模式 + 控制流对应**：chaining=sequence、routing=if、parallelization=parallel、reflection=loop
+- [ ] Chaining 的 gate；routing 的 misroute 风险；LLM-based vs rule-based router
+- [ ] Sectioning vs Voting 判别（不同子任务 vs 同任务表决）
+- [ ] Reflection 三要素（generator/evaluator/stop rule）；round limit
+- [ ] **Workflow vs Agent**：your code decides vs the model decides；predictability vs flexibility
+- [ ] Hybrid 两形态（workflow 包 agent 步 / agent 调 workflow 为工具）；start with a workflow
+
+## WK11 · Unboxing AI Agents
+
+- [ ] **Agent = Loop (LLM + Context + Tools)** 三组件分工
+- [ ] **Observation space vs Action space**（样卷已考）
+- [ ] **Agent = Model + Harness**：model chooses a step；harness determines whether and how it runs
+- [ ] Harness 六职责；verification & recovery（retry/rollback/hand-off/circuit breaker）
+- [ ] Context 五组成（system/user/assistant/tool + tools 字段）；static prefix + trajectory
+- [ ] **三种行为改法**：context（当前）/ memory & skill（未来）/ fine-tuning（慢贵难撤销）
+- [ ] **ReAct**：reason → act → observe；汇率例题
+- [ ] Skill + progressive disclosure 三层（metadata → instructions → resources）
+- [ ] **MCP**：client/server 分工；**server 三类：tools / resources / prompt templates**
+- [ ] Enterprise agents：manager 路由 + specialist 并行 + 合并结果
+
+## WK12 · 视觉与多模态
+
+- [ ] 图像表示：灰度 0–255；28×28 = 784 灰度值 / 2352 RGB 值
+- [ ] **三任务**：classification（整图标签）/ detection（bounding boxes）/ segmentation（像素区域）
+- [ ] FC 吃图像三挑战（参数爆炸/空间关系丢/模式重复学）与 CNN 三解法
+- [ ] **卷积手算**：filter=可学习权重、对应相乘求和、输出=feature map、值大=匹配强、共享权重
+- [ ] 课件例题：5×5 X 形图 + 十字 filter → 第一行 [3,0,3]、中心 5；样卷例题 = 9
+- [ ] Pooling（max/avg）：缩小 feature map、抗噪抗小变化
+- [ ] CNN 整体结构：conv+ReLU → pool（重复）→ flatten → FC → softmax
+- [ ] 特征层级：pixels → edges → patterns → parts
+- [ ] Multimodal：modality 定义；LMM；pipeline vs end-to-end（GPT-4o 预训练混合）
+- [ ] 多模态失效：visual hallucination、OCR brittleness
