@@ -175,6 +175,7 @@ Data labeling = *the process of identifying the outputs that you want machines t
 CV 特征提取例子：Edge Detection、Corner Detection、Color Histograms 是人工特征；**CNNs 是 representation learning**。
 
 **Feature Transformation**：
+
 | 方法 | 作用 |
 |---|---|
 | **Binning** | 连续特征离散化（如收入分低/中/高三档） |
